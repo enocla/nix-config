@@ -14,7 +14,7 @@
       "image/png" = "org.gnome.eog.desktop";
       "image/jpg" = "org.gnome.eog.desktop";
       "image/jpeg" = "org.gnome.eog.desktop";
-      "application/pdf" = "org.kde.okular.desktop";
+      "application/pdf" = "pdfer.desktop";
       "video/mp4" = "mpv.desktop";
       "video/webm" = "mpv.desktop";
     };
