@@ -2,7 +2,6 @@
   homebrew = {
     enable = true;
     taps = [
-      "sanyam-g/switch"
     ];
 
     brews = [
@@ -25,7 +24,7 @@
       "parsec"
       "bettercmdtab"
       "zed"
-      "Sanyam-G/switch/switch"
+      "ardia-browser/tap/ardia"
       "raycast"
       "obsidian"
       "spotify"
