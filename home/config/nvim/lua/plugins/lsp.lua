@@ -49,8 +49,9 @@ return {
                 rust = { "rustfmt", stop_after_first = true },
                 sh = { "shfmt", stop_after_first = true },
                 bash = { "shfmt", stop_after_first = true },
-                c = { "clang_format", stop_after_first = true },
-                cpp = { "clang_format", stop_after_first = true },
+                -- clice formats C/C++ (clang-format style, honouring .clang-format)
+                c = { lsp_format = "prefer" },
+                cpp = { lsp_format = "prefer" },
                 java = { "google-java-format", stop_after_first = true },
                 ocaml = { "ocamlformat", stop_after_first = true },
                 r = { "air", stop_after_first = true },

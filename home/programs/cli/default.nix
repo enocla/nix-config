@@ -2,6 +2,7 @@
   imports = [
     ./bat.nix
     ./btop.nix
+    ./clice.nix
     ./direnv.nix
     ./fish.nix
     ./git.nix

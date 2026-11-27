@@ -56,6 +56,15 @@ vim.lsp.config("*", {
     on_attach = on_attach,
 })
 
+-- C/C++: clice. Its init options depend on the host's toolchain (see clice.lua).
+local clice = require("plugins.configs.clice")
+vim.lsp.config("clice", {
+    root_dir = clice.root_dir,
+    before_init = function(params)
+        params.initializationOptions = clice.init_options()
+    end,
+})
+
 -- Keep this list synchronized with the language servers installed through mise
 -- or the system toolchain. Explicit enablement prevents stale tools from being
 -- activated merely because their binaries exist on PATH.
@@ -63,7 +72,7 @@ vim.lsp.enable({
     "astro",
     "bashls",
     "biome",
-    "clangd",
+    "clice",
     "cssls",
     "denols",
     "eslint",

@@ -1,4 +1,5 @@
 {pkgs}: {
+  clice = pkgs.callPackage ./clice {};
   dcd = pkgs.callPackage ./dcd {};
   "inter-theme" = pkgs.callPackage ./inter-theme {};
   "berkeley-mono-nerd-font" = pkgs.callPackage ./berkeley-mono-nerd-font {};
