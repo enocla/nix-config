@@ -106,6 +106,7 @@ in {
       ghidra
       gdb
       valgrind
+      customPkgs."blender-bin"
     ]
     ++ [elio helium zen-browser];
 }
