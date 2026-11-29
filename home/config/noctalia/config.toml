@@ -107,7 +107,7 @@ quality = 90
 filter_order = ["capture_saved", "niri_screenshot"]
 
 # These toasts cannot carry a click action. capture-notify (captures.nix)
-# sends replacements that reveal the file in Nautilus when clicked.
+# sends replacements that reveal the file in Luciole when clicked.
 [notification.filter.capture_saved]
 enabled = true
 match = "noctalia"
@@ -134,6 +134,11 @@ wallpaper_scheme = "m3-content"
 [theme.templates]
 enable_builtin_templates = false
 builtin_ids = []
+
+# Feeds Luciole's color_scheme = "auto" (home/programs/niri/luciole.nix).
+[theme.templates.user.luciole]
+input_path = "templates/luciole.toml"
+output_path = "$XDG_CONFIG_HOME/luciole/colors.toml"
 
 [backdrop]
 # linux-wallpaperengine already draws a background layer. Noctalia's backdrop

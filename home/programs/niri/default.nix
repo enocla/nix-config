@@ -3,6 +3,7 @@
     ./captures.nix
     ./keyring.nix
     ./labwc.nix
+    ./luciole.nix
     ./matugen.nix
     ./mime.nix
     ./niri.nix

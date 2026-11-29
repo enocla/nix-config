@@ -1,5 +1,14 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
+  imports = [inputs.luciole.nixosModules.default];
+
   programs = {
+    # Native Wayland file manager; replaces Nautilus.
+    luciole.enable = true;
+
     appimage = {
       enable = true;
       binfmt = true;

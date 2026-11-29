@@ -17,6 +17,7 @@
       "application/pdf" = "pdfer.desktop";
       "video/mp4" = "mpv.desktop";
       "video/webm" = "mpv.desktop";
+      "inode/directory" = "dev.noctalia.luciole.desktop";
     };
   };
 }

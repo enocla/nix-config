@@ -60,7 +60,6 @@ in {
       maven
       meson
       mpv
-      nautilus
       neovim
       ninja
       nodejs
@@ -90,7 +89,6 @@ in {
       wiremix
       wl-clipboard
       xwayland-satellite
-      yazi
       yt-dlp
       zed-editor
       zig

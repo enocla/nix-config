@@ -30,8 +30,8 @@
         printf 'file://%s' "$out"
       }
 
-      # Ask the session's file manager (Nautilus, D-Bus activated) to open the
-      # folder with the file selected. Nautilus then runs in its own D-Bus
+      # Ask the session's file manager (Luciole, D-Bus activated) to open the
+      # folder with the file selected. Luciole then runs in its own D-Bus
       # service instead of as a child of this watcher.
       reveal() {
         gdbus call --session --dest org.freedesktop.FileManager1 \

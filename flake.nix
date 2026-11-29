@@ -67,6 +67,11 @@
       inputs.nixpkgs.url = "github:NixOS/nixpkgs/83199d0d373dd3ac2b9a1996b1d0263f76ab7a4c";
     };
 
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Applications
     # These inputs intentionally retain their upstream package-set pins.
     elio.url = "github:elio-fm/elio/main";

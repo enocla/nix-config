@@ -234,7 +234,7 @@ in {
       Mod+Ctrl+Alt+Shift+O hotkey-overlay-title=null { spawn "obsidian"; }
       Mod+Ctrl+Alt+Shift+C hotkey-overlay-title=null { spawn "kitty"; }
       Mod+Ctrl+Alt+Shift+D hotkey-overlay-title=null { spawn-sh "labwc -s sfwbar"; }
-      Mod+Ctrl+Alt+N hotkey-overlay-title="Files" { spawn "nautilus"; }
+      Mod+Ctrl+Alt+N hotkey-overlay-title="Files" { spawn "luciole"; }
       Mod+Ctrl+Alt+Backslash hotkey-overlay-title="Markraft" { spawn "${host.homeDirectory}/Developer/markraft/target/release/markraft-app" "--toggle"; }
 
       // Noctalia replaces DMS as the panel, launcher, and settings shell.
