@@ -7,6 +7,9 @@
   ...
 }: let
   c = theme.colors;
+  # Fixed workspaces, top to bottom. Named workspaces persist while empty, so
+  # niri never reaps or renumbers them; the bar shows these names.
+  workspaceNames = ["I" "II" "III" "IV" "V" "VI" "VII" "VIII" "IX"];
   inherit (theme.ui) cornerRadius;
   noctaliaSession = pkgs.writeShellApplication {
     name = "noctalia-session";
@@ -153,6 +156,7 @@ in {
         proportion 0.5
         proportion 0.66667
         proportion 0.83
+        proportion 1.0
       }
       default-column-width { proportion 0.5; }
       focus-ring {
@@ -168,6 +172,10 @@ in {
       }
     }
 
+    // Niri drops empty unnamed workspaces and renumbers the rest, so the fixed
+    // workspaces are named. A config reload adds new names in reverse order;
+    // a fresh niri session creates them in declaration order.
+${lib.concatMapStrings (n: "    workspace \"${n}\"\n") workspaceNames}
     spawn-at-startup "${noctaliaSession}/bin/noctalia-session"
     // Noctalia only extracts colors; linux-wallpaperengine draws the background.
     spawn-at-startup "${niriWallpaperEngine}/bin/niri-wallpaperengine"
@@ -330,26 +338,8 @@ in {
       Mod+Up repeat=false hotkey-overlay-title="Mission Control" { toggle-overview; }
 
       // Physical Ctrl+1..9 switch spaces; Cmd+1..9 (Ctrl) reach applications.
-      Mod+1 { focus-workspace 1; }
-      Mod+2 { focus-workspace 2; }
-      Mod+3 { focus-workspace 3; }
-      Mod+4 { focus-workspace 4; }
-      Mod+5 { focus-workspace 5; }
-      Mod+6 { focus-workspace 6; }
-      Mod+7 { focus-workspace 7; }
-      Mod+8 { focus-workspace 8; }
-      Mod+9 { focus-workspace 9; }
-
-      Mod+Shift+1 { move-window-to-workspace 1; }
-      Mod+Shift+2 { move-window-to-workspace 2; }
-      Mod+Shift+3 { move-window-to-workspace 3; }
-      Mod+Shift+4 { move-window-to-workspace 4; }
-      Mod+Shift+5 { move-window-to-workspace 5; }
-      Mod+Shift+6 { move-window-to-workspace 6; }
-      Mod+Shift+7 { move-window-to-workspace 7; }
-      Mod+Shift+8 { move-window-to-workspace 8; }
-      Mod+Shift+9 { move-window-to-workspace 9; }
-
+${lib.concatImapStrings (i: n: "      Mod+${toString i} { focus-workspace \"${n}\"; }\n") workspaceNames}
+${lib.concatImapStrings (i: n: "      Mod+Shift+${toString i} { move-window-to-workspace \"${n}\"; }\n") workspaceNames}
       // Hyper+1..9 focus the matching column on the current workspace.
       Mod+Ctrl+Alt+1 { focus-column 1; }
       Mod+Ctrl+Alt+2 { focus-column 2; }

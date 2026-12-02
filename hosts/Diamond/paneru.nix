@@ -17,9 +17,9 @@
         options = {
           focus_follows_mouse = true,
           mouse_follows_focus = false,
-          preset_column_widths = { 0.333, 0.5, 0.667, 0.8 },
+          preset_column_widths = { 0.333, 0.5, 0.667, 0.8, 1.0 },
           animation_speed = 40.0,
-          reap_empty_workspaces = true,
+          reap_empty_workspaces = false,
           virtual_workspace_animations = true,
         },
 
