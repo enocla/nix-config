@@ -199,6 +199,10 @@ ${lib.concatMapStrings (n: "    workspace \"${n}\"\n") workspaceNames}
         padding 24
         corner-radius ${toString cornerRadius}
       }
+      // Default is 480; smaller previews fit several per row in the grid.
+      previews {
+        max-height 300
+      }
       binds {
         Ctrl+XF86Launch8 { next-window; }
         Ctrl+Shift+XF86Launch8 { previous-window; }

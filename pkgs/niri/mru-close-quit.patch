@@ -1,0 +1,59 @@
+--- a/niri-config/src/binds.rs
++++ b/niri-config/src/binds.rs
+@@ -383,6 +383,8 @@
+     #[knuffel(skip)]
+     MruCloseCurrentWindow,
+     #[knuffel(skip)]
++    MruQuitCurrentApp,
++    #[knuffel(skip)]
+     MruFirst,
+     #[knuffel(skip)]
+     MruLast,
+--- a/src/input/mod.rs
++++ b/src/input/mod.rs
+@@ -2358,6 +2358,31 @@
+                     }
+                 }
+             }
++            Action::MruQuitCurrentApp => {
++                if self.niri.window_mru_ui.is_open() {
++                    if let Some(id) = self.niri.window_mru_ui.current_window_id() {
++                        let app_id = |m: &crate::window::Mapped| {
++                            crate::utils::with_toplevel_role(m.toplevel(), |role| {
++                                role.app_id.clone()
++                            })
++                        };
++                        let target = self.niri.layout.windows().find(|(_, m)| m.id() == id);
++                        if let Some((_, target)) = target {
++                            match app_id(target) {
++                                // Close every window sharing the app id.
++                                Some(target_app) => {
++                                    for (_, m) in self.niri.layout.windows() {
++                                        if app_id(m).as_deref() == Some(target_app.as_str()) {
++                                            m.toplevel().send_close();
++                                        }
++                                    }
++                                }
++                                None => target.toplevel().send_close(),
++                            }
++                        }
++                    }
++                }
++            }
+             Action::MruFirst => {
+                 if self.niri.window_mru_ui.is_open() {
+                     self.niri.window_mru_ui.first();
+--- a/src/ui/mru.rs
++++ b/src/ui/mru.rs
+@@ -1848,7 +1848,10 @@
+     push(Keysym::space, Action::MruConfirm);
+     push(Keysym::a, Action::MruSetScope(MruScope::All));
+     push(Keysym::o, Action::MruSetScope(MruScope::Output));
+-    push(Keysym::w, Action::MruSetScope(MruScope::Workspace));
++    // Like macOS Cmd+W / Cmd+Q in the switcher: close the selected window, or every window of
++    // its app. The workspace scope stays reachable through `s`.
++    push(Keysym::w, Action::MruCloseCurrentWindow);
++    push(Keysym::q, Action::MruQuitCurrentApp);
+     push(Keysym::s, Action::MruCycleScope);
+ 
+     // Leave these in since they are the most expected and generally uncontroversial keys, so that

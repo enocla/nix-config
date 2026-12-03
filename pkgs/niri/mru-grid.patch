@@ -1,0 +1,307 @@
+--- a/src/ui/mru.rs
++++ b/src/ui/mru.rs
+@@ -62,6 +62,15 @@
+ /// How much of the next window will always peek from the side of the screen.
+ const STRUT: f64 = 192.;
+ 
++/// Horizontal margin around the thumbnail grid.
++const GRID_MARGIN_X: f64 = 96.;
++
++/// Vertical margin around the thumbnail grid; leaves room for the scope panel.
++const GRID_MARGIN_Y: f64 = 96.;
++
++/// Height reserved below each preview for its title (FONT is 14px).
++const TITLE_HEIGHT: f64 = 20.;
++
+ /// Padding in the scope indication panel.
+ const PANEL_PADDING: i32 = 12;
+ 
+@@ -1297,53 +1306,49 @@
+     }
+ 
+     fn compute_view_pos(&self) -> f64 {
+-        let Some(current_id) = self.wmru.current_id else {
+-            return 0.;
+-        };
+-
++        // The thumbnails form a grid of centered rows; the view scrolls vertically.
+         let output_size = output_size(&self.output);
++        let scale = self.output.current_scale().fractional_scale();
++        let round = move |logical: f64| round_logical_in_physical(scale, logical);
+ 
+-        let working_x = STRUT + GAP;
+-        let working_width = (output_size.w - working_x * 2.).max(0.);
++        let padding = self.config.borrow().recent_windows.highlight.padding;
++        let padding = round(padding) + round(BORDER);
++        let below = round(TITLE_GAP) + round(TITLE_HEIGHT);
+ 
+-        let mut current_geo = Rectangle::default();
+-        let mut strip_width = 0.;
+-        for (thumbnail, geo) in self.thumbnails() {
+-            if thumbnail.id == current_id {
+-                current_geo = geo;
+-            }
+-            strip_width = geo.loc.x + geo.size.w;
++        let working_y = GRID_MARGIN_Y + GAP;
++        let working_height = (output_size.h - working_y * 2.).max(0.);
+ 
+-            // If we found current_geo, and the strip width is already bigger than the working
+-            // width, no need to compute further.
+-            if current_geo.size.w != 0. && strip_width > working_width {
+-                break;
++        let current_id = self.wmru.current_id;
++        let mut current_geo = None;
++        let mut content_height = 0.;
++        for (thumbnail, geo) in self.thumbnails() {
++            if Some(thumbnail.id) == current_id {
++                current_geo = Some(geo);
+             }
++            content_height = f64::max(content_height, geo.loc.y + geo.size.h + below);
+         }
+ 
+-        // If the whole strip fits on screen, center it.
+-        if strip_width <= working_width {
+-            return -(output_size.w - strip_width) / 2.;
++        // If the whole grid fits on screen, center it.
++        if content_height <= working_height {
++            return -(output_size.h - content_height) / 2.;
+         }
+ 
++        let Some(geo) = current_geo else {
++            return -working_y;
++        };
++        let top = geo.loc.y - padding;
++        let height = geo.size.h + below + padding * 2.;
++
+         compute_view_offset(
+-            self.view_pos.target() + working_x,
+-            working_width,
+-            current_geo.loc.x,
+-            current_geo.size.w,
+-        ) + current_geo.loc.x
+-            - working_x
++            self.view_pos.target() + working_y,
++            working_height,
++            top,
++            height,
++        ) + top
++            - working_y
+     }
+ 
+     fn update_window(&mut self, layout: &Layout<Mapped>, id: MappedId) {
+-        let output_size = output_size(&self.output);
+-        let scale = self.output.current_scale().fractional_scale();
+-
+-        // If the updated window is to the left of the currently selected one, we need to offset
+-        // the view position to compensate for the change in size.
+-        let left = self.wmru.thumbnail_left_of_current(id);
+-        let prev_size = left.map(|thumbnail| thumbnail.preview_size(output_size, scale));
+-
+         let Some(thumbnail) = self.wmru.thumbnails.iter_mut().find(|t| t.id == id) else {
+             return;
+         };
+@@ -1354,55 +1359,11 @@
+         };
+ 
+         thumbnail.update_window(mapped);
+-
+-        if let Some(prev) = prev_size {
+-            let new = thumbnail.preview_size(output_size, scale);
+-            let delta = new.w - prev.w;
+-            self.view_pos.offset(delta);
+-        }
+     }
+ 
+     fn remove_window(&mut self, id: MappedId) -> Option<Thumbnail> {
++        // In the grid, thumbnails reflow into place; the view position animates on its own.
+         let idx = self.wmru.idx_of(id)?;
+-
+-        let last_visible = self.wmru.thumbnails().next_back();
+-        let removing_last_visible = last_visible.is_some_and(|t| t.id == id);
+-
+-        // When removing the last visible thumbnail, nothing needs to be animated.
+-        // - If it's not currently selected, then it can't cause changes to view position.
+-        // - If it's currently selected, then the first step in removal (focusing the next window)
+-        //   will wrap back to the start, and no animations should happen.
+-        if !removing_last_visible {
+-            let output_size = output_size(&self.output);
+-            let scale = self.output.current_scale().fractional_scale();
+-            let round = move |logical: f64| round_logical_in_physical(scale, logical);
+-
+-            let padding = self.config.borrow().recent_windows.highlight.padding;
+-            let padding = round(padding) + round(BORDER);
+-            let gap = padding + round(GAP) + padding;
+-
+-            let prev_size = self.wmru.thumbnails[idx].preview_size(output_size, scale);
+-            let delta = prev_size.w + gap;
+-
+-            let config = self.config.borrow().animations.window_movement.0;
+-
+-            // If the removed window is to the left of the currently selected one, we need to offset
+-            // the view position to compensate for the change.
+-            if self.wmru.thumbnail_left_of_current(id).is_some() {
+-                self.view_pos.offset(-delta);
+-
+-                // And animate movement of windows left of it.
+-                for thumbnail in self.wmru.thumbnails_mut().take_while(|t| t.id != id) {
+-                    thumbnail.animate_move_from_with_config(-delta, config);
+-                }
+-            } else {
+-                // Otherwise, animate movement of windows right of it.
+-                for thumbnail in self.wmru.thumbnails_mut().rev().take_while(|t| t.id != id) {
+-                    thumbnail.animate_move_from_with_config(delta, config);
+-                }
+-            }
+-        }
+-
+         self.wmru.remove_by_idx(idx)
+     }
+ 
+@@ -1427,12 +1388,11 @@
+         old_scope: MruScope,
+         old_filter: Option<Option<&str>>,
+     ) {
+-        let Some(id) = self.wmru.current_id else {
++        if self.wmru.current_id.is_none() {
+             // If there's no current_id then the new filter caused all windows to disappear, so
+             // there's nothing to animate.
+             return;
+-        };
+-        let idx = self.wmru.idx_of(id).unwrap();
++        }
+ 
+         // Animate opening for newly appeared thumbnails.
+         let config = self.config.borrow().animations.window_open.anim;
+@@ -1447,9 +1407,10 @@
+ 
+         if was_empty {
+             self.view_pos = ViewPos::Static(self.compute_view_pos());
+-            return;
+         }
++    }
+ 
++    fn thumbnails(&self) -> impl Iterator<Item = (&Thumbnail, Rectangle<f64, Logical>)> {
+         let output_size = output_size(&self.output);
+         let scale = self.output.current_scale().fractional_scale();
+         let round = move |logical: f64| round_logical_in_physical(scale, logical);
+@@ -1457,52 +1418,37 @@
+         let padding = self.config.borrow().recent_windows.highlight.padding;
+         let padding = round(padding) + round(BORDER);
+         let gap = padding + round(GAP) + padding;
++        let row_gap = round(TITLE_GAP) + round(TITLE_HEIGHT) + gap;
+ 
+-        let config = self.config.borrow().animations.window_movement.0;
++        let working_width = (output_size.w - (GRID_MARGIN_X + GAP) * 2.).max(0.);
+ 
+-        let mut delta = 0.;
+-        for t in &mut self.wmru.thumbnails[idx + 1..] {
+-            match (matches_old(t), matches_new(t)) {
+-                (true, true) => t.animate_move_from_with_config(delta, config),
+-                (true, false) => delta += t.preview_size(output_size, scale).w + gap,
+-                (false, true) => delta -= t.preview_size(output_size, scale).w + gap,
+-                (false, false) => (),
++        // Greedily fill rows left to right, wrapping when the next preview doesn't fit.
++        let mut rows: Vec<(f64, Vec<(&Thumbnail, Size<f64, Logical>)>)> = Vec::new();
++        for thumbnail in self.wmru.thumbnails() {
++            let size = thumbnail.preview_size(output_size, scale);
++            match rows.last_mut() {
++                Some((width, row)) if *width + gap + size.w <= working_width => {
++                    *width += gap + size.w;
++                    row.push((thumbnail, size));
++                }
++                _ => rows.push((size.w, vec![(thumbnail, size)])),
+             }
+         }
+ 
+-        let mut delta = 0.;
+-        for t in self.wmru.thumbnails[..idx].iter_mut().rev() {
+-            match (matches_old(t), matches_new(t)) {
+-                (true, true) => t.animate_move_from_with_config(-delta, config),
+-                (true, false) => delta += t.preview_size(output_size, scale).w + gap,
+-                (false, true) => delta -= t.preview_size(output_size, scale).w + gap,
+-                (false, false) => (),
++        // Center each row; previews sit on a shared baseline so the titles line up.
++        let mut out = Vec::new();
++        let mut y = 0.;
++        for (width, row) in rows {
++            let height = row.iter().fold(0., |h: f64, (_, size)| h.max(size.h));
++            let mut x = round((output_size.w - width) / 2.);
++            for (thumbnail, size) in row {
++                let loc = Point::new(x, y + round(height - size.h));
++                out.push((thumbnail, Rectangle::new(loc, size)));
++                x += size.w + gap;
+             }
++            y += height + row_gap;
+         }
+-
+-        self.view_pos.offset(-delta);
+-    }
+-
+-    fn thumbnails(&self) -> impl Iterator<Item = (&Thumbnail, Rectangle<f64, Logical>)> {
+-        let output_size = output_size(&self.output);
+-        let scale = self.output.current_scale().fractional_scale();
+-        let round = move |logical: f64| round_logical_in_physical(scale, logical);
+-
+-        let padding = self.config.borrow().recent_windows.highlight.padding;
+-        let padding = round(padding) + round(BORDER);
+-        let gap = padding + round(GAP) + padding;
+-
+-        let mut x = 0.;
+-        self.wmru.thumbnails().map(move |thumbnail| {
+-            let size = thumbnail.preview_size(output_size, scale);
+-            let y = round((output_size.h - size.h) / 2.);
+-
+-            let loc = Point::new(x, y);
+-            x += size.w + gap;
+-
+-            let geo = Rectangle::new(loc, size);
+-            (thumbnail, geo)
+-        })
++        out.into_iter()
+     }
+ 
+     fn thumbnails_in_view_static(
+@@ -1514,19 +1460,13 @@
+ 
+         let view_pos = round(self.view_pos.current());
+ 
+-        let leftmost = view_pos;
+-        let rightmost = view_pos + output_size.w;
+-
+-        self.thumbnails()
+-            .skip_while(move |(_, geo)| geo.loc.x + geo.size.w <= leftmost)
+-            .map_while(move |(thumbnail, mut geo)| {
+-                if rightmost <= geo.loc.x {
+-                    return None;
+-                }
+-
+-                geo.loc.x -= view_pos;
+-                Some((thumbnail, geo))
+-            })
++        self.thumbnails().filter_map(move |(thumbnail, mut geo)| {
++            geo.loc.y -= view_pos;
++            if geo.loc.y + geo.size.h <= 0. || output_size.h <= geo.loc.y {
++                return None;
++            }
++            Some((thumbnail, geo))
++        })
+     }
+ 
+     fn thumbnails_in_view_render(
+@@ -1537,12 +1477,14 @@
+         let round = move |logical: f64| round_logical_in_physical(scale, logical);
+ 
+         let view_pos = round(self.view_pos.current());
++        // Keep thumbnails whose title is still on screen.
++        let below = round(TITLE_GAP) + round(TITLE_HEIGHT);
+ 
+         self.thumbnails().filter_map(move |(thumbnail, mut geo)| {
+-            geo.loc.x -= view_pos;
++            geo.loc.y -= view_pos;
+             geo.loc.x += round(thumbnail.render_offset());
+ 
+-            if geo.loc.x + geo.size.w < 0. || output_size.w < geo.loc.x {
++            if geo.loc.y + geo.size.h + below < 0. || output_size.h < geo.loc.y {
+                 return None;
+             }
+ 
