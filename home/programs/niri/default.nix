@@ -1,6 +1,7 @@
 {
   imports = [
     ./captures.nix
+    ./hex.nix
     ./keyring.nix
     ./labwc.nix
     ./luciole.nix

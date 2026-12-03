@@ -318,7 +318,8 @@ ${lib.concatMapStrings (n: "    workspace \"${n}\"\n") workspaceNames}
       Alt+WheelScrollUp { focus-column-left; }
       Alt+WheelScrollDown { focus-column-right; }
       Mod+Ctrl+Alt+C { center-column; }
-      Mod+Ctrl+Alt+F { maximize-column; }
+      // Hyper+F is Hex dictation (tap to start, tap again to paste); Option+F still maximizes.
+      Mod+Ctrl+Alt+F repeat=false hotkey-overlay-title="Dictation" { spawn "${lib.getExe config.programs.hex.package}" "dictation" "toggle"; }
       Mod+Ctrl+Alt+Shift+R { switch-preset-column-width; }
       Mod+Ctrl+Alt+Equal { set-column-width "+10%"; }
       Mod+Ctrl+Alt+Minus { set-column-width "-10%"; }

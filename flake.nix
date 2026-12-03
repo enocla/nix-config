@@ -80,6 +80,7 @@
 
     # Applications
     # These inputs intentionally retain their upstream package-set pins.
+    hex.url = "github:anomalyco/hex";
     elio.url = "github:elio-fm/elio/main";
     nixcord.url = "github:4evy/nixcord";
   };
