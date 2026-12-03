@@ -297,6 +297,35 @@
         "type": "github"
       }
     },
+    "linux-wallpaperengine": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "submodule-Catch2": "submodule-Catch2",
+        "submodule-MimeTypes": "submodule-MimeTypes",
+        "submodule-SPIRV-Cross-WallpaperEngine": "submodule-SPIRV-Cross-WallpaperEngine",
+        "submodule-argparse": "submodule-argparse",
+        "submodule-glslang-WallpaperEngine": "submodule-glslang-WallpaperEngine",
+        "submodule-json": "submodule-json",
+        "submodule-kissfft": "submodule-kissfft",
+        "submodule-quickjs": "submodule-quickjs",
+        "submodule-stb": "submodule-stb"
+      },
+      "locked": {
+        "lastModified": 1796265121,
+        "narHash": "sha256-bSA5xWcyGj7ykyBibYx1b+vZUQyBebOxBo/fU0seEhI=",
+        "owner": "enocla",
+        "repo": "linux-wallpaperengine",
+        "rev": "2ff205b5995d4607639bb76c1cc42e35aec606e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "enocla",
+        "repo": "linux-wallpaperengine",
+        "type": "github"
+      }
+    },
     "luciole": {
       "inputs": {
         "nixpkgs": [
@@ -687,6 +716,7 @@
         "elio": "elio",
         "helium-flake": "helium-flake",
         "home-manager": "home-manager",
+        "linux-wallpaperengine": "linux-wallpaperengine",
         "luciole": "luciole",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_5",
@@ -738,6 +768,159 @@
       "original": {
         "owner": "vicinaehq",
         "repo": "soulver-cpp",
+        "type": "github"
+      }
+    },
+    "submodule-Catch2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759222471,
+        "narHash": "sha256-7Dx7PhtRwkbo8vHF57sAns2fQZ442D3cMyCt25RvzJc=",
+        "owner": "catchorg",
+        "repo": "Catch2",
+        "rev": "b3fb4b9feafcd8d91c5cb510a4775143fdbef02f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "catchorg",
+        "repo": "Catch2",
+        "rev": "b3fb4b9feafcd8d91c5cb510a4775143fdbef02f",
+        "type": "github"
+      }
+    },
+    "submodule-MimeTypes": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1577040615,
+        "narHash": "sha256-biRcxbpRVnD3+VVo0fNrNGeAi1P7pSzkGKHZrTtGp7Q=",
+        "owner": "lasselukkari",
+        "repo": "MimeTypes",
+        "rev": "8990d6a796bd9904ec3d41e5c150a1ffb48fe32e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lasselukkari",
+        "repo": "MimeTypes",
+        "rev": "8990d6a796bd9904ec3d41e5c150a1ffb48fe32e",
+        "type": "github"
+      }
+    },
+    "submodule-SPIRV-Cross-WallpaperEngine": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1745093314,
+        "narHash": "sha256-ou66paGlu3KXf8LL8zfTiE8wOf0nRBocDs1QvfRVs+k=",
+        "owner": "Almamu",
+        "repo": "SPIRV-Cross-WallpaperEngine",
+        "rev": "ad4d02220b01c1800e5a4e6671d6d8ca8ab07783",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Almamu",
+        "repo": "SPIRV-Cross-WallpaperEngine",
+        "rev": "ad4d02220b01c1800e5a4e6671d6d8ca8ab07783",
+        "type": "github"
+      }
+    },
+    "submodule-argparse": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1737934041,
+        "narHash": "sha256-gRLn4juxwde7ugvT/p4lx9ayDTm7o32NKaE/SEbnLHI=",
+        "owner": "p-ranav",
+        "repo": "argparse",
+        "rev": "d924b84eba1f0f0adf38b20b7b4829f6f65b6570",
+        "type": "github"
+      },
+      "original": {
+        "owner": "p-ranav",
+        "repo": "argparse",
+        "rev": "d924b84eba1f0f0adf38b20b7b4829f6f65b6570",
+        "type": "github"
+      }
+    },
+    "submodule-glslang-WallpaperEngine": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1770589476,
+        "narHash": "sha256-auhYcTWdSERwujUqwfDbF61tncO18dwar3mMQ09VW1w=",
+        "owner": "Almamu",
+        "repo": "glslang-WallpaperEngine",
+        "rev": "b775500a153f5ceb0e4b6f366b79c4c57521bb62",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Almamu",
+        "repo": "glslang-WallpaperEngine",
+        "rev": "b775500a153f5ceb0e4b6f366b79c4c57521bb62",
+        "type": "github"
+      }
+    },
+    "submodule-json": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1743872075,
+        "narHash": "sha256-eSqi4dhFrUvjYN+jD8nGqj1FbzGA6I2+eSqzdCGOLH8=",
+        "owner": "nlohmann",
+        "repo": "json",
+        "rev": "4424a0fcc1c7fa640b5c87d26776d99150dacd10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nlohmann",
+        "repo": "json",
+        "rev": "4424a0fcc1c7fa640b5c87d26776d99150dacd10",
+        "type": "github"
+      }
+    },
+    "submodule-kissfft": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1739194969,
+        "narHash": "sha256-DywClnx67EE+CnduSuZIIfaAKbBg1ebQ+JgwIpDsnGQ=",
+        "owner": "mborgerding",
+        "repo": "kissfft",
+        "rev": "febd4caeed32e33ad8b2e0bb5ea77542c40f18ec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mborgerding",
+        "repo": "kissfft",
+        "rev": "febd4caeed32e33ad8b2e0bb5ea77542c40f18ec",
+        "type": "github"
+      }
+    },
+    "submodule-quickjs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1770976497,
+        "narHash": "sha256-odQznZ/Xc6IGh6JPM1RyyEn9HL/+/AFR99XcF+WHJDc=",
+        "owner": "quickjs-ng",
+        "repo": "quickjs",
+        "rev": "72ba50f63ee31202f8c18b8d07ab1e1c3486ee6f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "quickjs-ng",
+        "repo": "quickjs",
+        "rev": "72ba50f63ee31202f8c18b8d07ab1e1c3486ee6f",
+        "type": "github"
+      }
+    },
+    "submodule-stb": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1741976854,
+        "narHash": "sha256-FkTeRO/AC5itykH4uWNsE0UeQTS34VtGGoej5QJiBlg=",
+        "owner": "nothings",
+        "repo": "stb",
+        "rev": "f0569113c93ad095470c54bf34a17b36646bbbb5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nothings",
+        "repo": "stb",
+        "rev": "f0569113c93ad095470c54bf34a17b36646bbbb5",
         "type": "github"
       }
     },

@@ -72,6 +72,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Fork with sunrise/sunset properties and PulseAudio hang fixes
+    linux-wallpaperengine = {
+      url = "github:enocla/linux-wallpaperengine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Applications
     # These inputs intentionally retain their upstream package-set pins.
     elio.url = "github:elio-fm/elio/main";

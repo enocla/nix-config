@@ -1,6 +1,7 @@
 {
   config,
   host,
+  inputs,
   lib,
   pkgs,
   theme,
@@ -33,6 +34,7 @@
   daynightWallpaper = pkgs.writers.writePython3Bin "daynight-wallpaper" {
     flakeIgnore = ["E501" "W503"];
   } (builtins.readFile ./daynight-wallpaper.py);
+  linuxWallpaperEngine = inputs.linux-wallpaperengine.packages.${pkgs.stdenv.hostPlatform.system}.default;
   niriWallpaperEngine = pkgs.writeShellApplication {
     name = "niri-wallpaperengine";
     runtimeInputs = [pkgs.niri pkgs.jq pkgs.coreutils];
@@ -55,8 +57,7 @@
         args+=(--scaling fill --screen-root "$name" --bg "${theme.ui.wallpaperEngineId}")
       done
 
-      # locally built from ~/Developer/linux-wallpaperengine (nix build -o ~/.local/share/linux-wallpaperengine/result)
-      exec "$HOME/.local/bin/linux-wallpaperengine" --layer background --silent --fps 20 \
+      exec ${lib.getExe linuxWallpaperEngine} --layer background --silent --fps 20 \
         --location=${toString sunLocation.latitude},${toString sunLocation.longitude} \
         --set-property daystarttime=${withOffset "sunrise" sunOffsetMinutes.day} \
         --set-property nightstarttime=${withOffset "sunset" sunOffsetMinutes.night} \
