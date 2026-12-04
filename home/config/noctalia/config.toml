@@ -12,8 +12,10 @@ left = "panel-toggle control-center home"
 right = "panel-toggle session"
 
 [hooks]
+# wal only writes ~/.cache/wal here: -s/-t stop it pushing the wallpaper
+# palette into open terminals, which overrode kitty's colors until a new tab.
 wallpaper_changed = '''
-wal --cols16 -i "$NOCTALIA_WALLPAPER_PATH" & matugen image "$NOCTALIA_WALLPAPER_PATH" --opacity 0.85 --source-color-index 0
+wal --cols16 -n -s -t -e -i "$NOCTALIA_WALLPAPER_PATH" & matugen image "$NOCTALIA_WALLPAPER_PATH" --opacity 0.85 --source-color-index 0
 '''
 
 [location]
