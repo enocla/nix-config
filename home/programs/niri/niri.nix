@@ -57,7 +57,7 @@
         args+=(--scaling fill --screen-root "$name" --bg "${theme.ui.wallpaperEngineId}")
       done
 
-      exec ${lib.getExe linuxWallpaperEngine} --layer background --silent --fps 20 \
+      exec ${lib.getExe linuxWallpaperEngine} --layer background --silent --no-audio-processing --fps 20 \
         --location=${toString sunLocation.latitude},${toString sunLocation.longitude} \
         --set-property daystarttime=${withOffset "sunrise" sunOffsetMinutes.day} \
         --set-property nightstarttime=${withOffset "sunset" sunOffsetMinutes.night} \

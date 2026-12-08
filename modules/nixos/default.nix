@@ -11,6 +11,7 @@
     ./packages.nix
     ./programs.nix
     ./security.nix
+    ./sunbird.nix
     ./users.nix
     ./virtualization.nix
   ];

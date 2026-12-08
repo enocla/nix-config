@@ -8,7 +8,6 @@
   imports =
     [
       ./kitty
-      ./nixcord.nix
       ./vicinae
     ]
     ++ lib.optionals (lib.hasSuffix "-linux" host.system) [
