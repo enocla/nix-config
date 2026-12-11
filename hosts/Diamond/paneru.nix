@@ -87,11 +87,13 @@
         swipe = {
           sensitivity = 0.5,
           continuous = false,
-          discrete = true,
           gesture = {
             fingers_count = 3,
             direction = "Natural",
             vertical = true,
+            -- Step focus one column per page of finger travel instead of
+            -- sliding the strip freely.
+            paging = true,
           },
         },
 

@@ -644,17 +644,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1792479181,
-        "narHash": "sha256-A6PHSsOM+EB7GtH12BTY4g/5IgtxuW2inmn/07B0R5E=",
-        "owner": "enocla",
+        "lastModified": 1796807975,
+        "narHash": "sha256-jZracsK04tcES2p6k727NZTp1rnp3Pv+2p5cFPwZxBA=",
+        "owner": "karinushka",
         "repo": "paneru",
-        "rev": "8e171e5a69d3cc60bb293afad8c9bff6be22903c",
+        "rev": "6e9ccda9e623e5bb775fcaae24aa6f4741a3962b",
         "type": "github"
       },
       "original": {
-        "owner": "enocla",
+        "owner": "karinushka",
         "repo": "paneru",
-        "rev": "8e171e5a69d3cc60bb293afad8c9bff6be22903c",
         "type": "github"
       }
     },

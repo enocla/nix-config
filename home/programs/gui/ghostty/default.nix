@@ -68,6 +68,7 @@ in {
     palette = 4=${c.blue}
     palette = 12=${c.blue}
 
+	
     palette = 5=${c.pink}
     palette = 13=${c.pink}
 
