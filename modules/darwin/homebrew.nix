@@ -14,7 +14,6 @@
     casks = [
       "rstudio"
       "codex"
-      "helium-browser"
       "linearmouse"
       "microsoft-teams"
       "microsoft-word"
