@@ -1,6 +1,5 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    blender
     google-chrome
     iina
     maple-mono.NF
