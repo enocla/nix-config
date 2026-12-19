@@ -6,7 +6,6 @@
 }: let
   customPkgs = import ../../pkgs {inherit pkgs;};
 
-  elio = inputs.elio.packages.${pkgs.stdenv.hostPlatform.system}.default;
   helium = inputs.helium-flake.packages.${pkgs.stdenv.hostPlatform.system}.default;
   zen-browser = inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
@@ -111,5 +110,5 @@ in {
       customPkgs."blender-bin"
       obs-studio
     ]
-    ++ [elio helium zen-browser];
+    ++ [helium zen-browser];
 }

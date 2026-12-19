@@ -5,7 +5,6 @@
     ];
 
     brews = [
-      "elio"
       "sichengchen/tap/apple-calendar-cli"
       "keith/formulae/reminders-cli"
       "r"
