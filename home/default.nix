@@ -38,6 +38,10 @@ in {
         recursive = true;
       };
     }
+    // lib.optionalAttrs (!isDarwin) {
+      # Whole directory so waywall's hot reload sees edits in the checkout.
+      ".config/waywall" = {source = mkLink "${config-dir}/waywall";};
+    }
     // lib.optionalAttrs isDarwin {
       ".config/karabiner" = {source = mkLink "${config-dir}/karabiner";};
       ".config/Code/User/settings.json" = {source = mkLink "${config-dir}/Code/User/settings.json";};

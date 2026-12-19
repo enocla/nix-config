@@ -237,6 +237,13 @@ in {
             blur true
           }
         }
+
+        // MCSR: waywall overlay coordinates (home/config/waywall/init.lua)
+        // assume it is fullscreen at 3840x2160.
+        window-rule {
+          match app-id="^waywall$"
+          open-fullscreen true
+        }
         debug {
           honor-xdg-activation-with-invalid-serial
         }

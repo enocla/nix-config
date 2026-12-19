@@ -105,7 +105,11 @@ in {
       gdb
       valgrind
       prismlauncher
+      # MCSR: waywall (Linux Toolscreen equivalent) + stronghold calculator.
+      waywall
+      ninjabrain-bot
       customPkgs."blender-bin"
+      obs-studio
     ]
     ++ [elio helium zen-browser];
 }

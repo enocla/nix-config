@@ -116,7 +116,14 @@
   "active_pane_modifiers": {
     "border_size": 5.0,
   },
-  "context_servers": {},
+  "context_servers": {
+    "browse": {
+      "command": "/home/enocla/.local/bin/browse",
+      "args": [
+        "mcp"
+      ]
+    }
+  },
   "icon_theme": {
     "mode": "light",
     "light": "Warm Charmed Icons",

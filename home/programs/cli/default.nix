@@ -8,7 +8,7 @@
     ./git.nix
     ./gpg.nix
     ./jujutsu.nix
-    ./helix.nix
+    # ./helix.nix
     ./lazygit.nix
     ./nix-your-shell.nix
     ./rust.nix
