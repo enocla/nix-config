@@ -8,5 +8,4 @@
   "nordwand-mono" = pkgs.callPackage ./nordwand-mono {};
   "iowan-old-style" = pkgs.callPackage ./iowan-old-style {};
   "macos-tahoe-cursor" = pkgs.callPackage ./macos-tahoe-cursor {};
-  rex = pkgs.callPackage ./rex {};
 }

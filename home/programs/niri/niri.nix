@@ -252,7 +252,7 @@ in {
           // Keep compositor helpers on Hyper so Cmd shortcuts reach applications.
           Mod+Ctrl+Alt+Slash { show-hotkey-overlay; }
           Mod+Ctrl+Alt+Shift+O hotkey-overlay-title=null { spawn "obsidian"; }
-          Mod+Ctrl+Alt+Shift+C hotkey-overlay-title=null { spawn "rex-rune"; }
+          Mod+Ctrl+Alt+Shift+C hotkey-overlay-title=null { spawn "kitty"; }
           Mod+Ctrl+Alt+Shift+D hotkey-overlay-title=null { spawn-sh "labwc -s sfwbar"; }
           Mod+Ctrl+Alt+N hotkey-overlay-title="Files" { spawn "luciole"; }
           Mod+Ctrl+Alt+Backslash hotkey-overlay-title="Markraft" { spawn "${host.homeDirectory}/Developer/markraft/target/release/markraft-app" "--toggle"; }
@@ -289,7 +289,7 @@ in {
           }
 
           // Existing terminal and Paneru-style bindings.
-          Mod+Ctrl+Alt+Return hotkey-overlay-title="Terminal" { spawn "rex-rune"; }
+          Mod+Ctrl+Alt+Return hotkey-overlay-title="Kitty" { spawn "kitty"; }
           Mod+Ctrl+Alt+R hotkey-overlay-title="Screenshot" { spawn-sh "noctalia msg screenshot-region"; }
           // Click a window to screenshot it (Escape cancels). See captures.nix.
           Mod+Ctrl+Alt+X repeat=false hotkey-overlay-title="Screenshot Window" { spawn "capture-window"; }
