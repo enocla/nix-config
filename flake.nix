@@ -81,6 +81,10 @@
     # Applications
     # These inputs intentionally retain their upstream package-set pins.
     hex.url = "github:anomalyco/hex";
+
+    # Native client for Rex terminal servers. Keep its own nixpkgs pin so
+    # builds hit the rex-rune Cachix cache (modules/nixos/nix.nix).
+    rex-rune.url = "github:shuv1337/rex-rune";
   };
 
   outputs = inputs @ {
@@ -133,7 +137,7 @@
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfreePredicate = package:
-          builtins.elem (lib.getName package) ["berkeley-mono-nerd-font" "iowan-old-style" "macos-tahoe-cursor" "sf-pro-text"];
+          builtins.elem (lib.getName package) ["berkeley-mono-nerd-font" "iowan-old-style" "macos-tahoe-cursor" "rex" "sf-pro-text"];
       };
     in
       lib.filterAttrs (_: package: lib.meta.availableOn pkgs.stdenv.hostPlatform package)
