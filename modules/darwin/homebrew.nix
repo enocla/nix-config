@@ -26,6 +26,8 @@
       "raycast"
       "obsidian"
       "spotify"
+      "font-dm-mono"
+      "font-maple-mono-nf"
     ];
 
     onActivation = {
