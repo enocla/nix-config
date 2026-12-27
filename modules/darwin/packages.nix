@@ -1,8 +1,5 @@
-{pkgs, ...}: let
-  inherit (import ../../pkgs {inherit pkgs;}) enquadre;
-in {
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    enquadre
     google-chrome
     iina
     nowplaying-cli

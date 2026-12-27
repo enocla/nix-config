@@ -117,7 +117,8 @@ match_content = "^(Screenshot|Recording) saved$"
 show_toast = false
 play_sound = false
 
-# Enquadre's window picker uses Niri to create an intermediate screenshot.
+# capture-window (Hyper+X) captures through niri, which always posts its own
+# "Screenshot captured" toast alongside capture-notify's.
 [notification.filter.niri_screenshot]
 enabled = true
 match = "niri"

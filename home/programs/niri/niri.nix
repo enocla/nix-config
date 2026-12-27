@@ -211,6 +211,8 @@ in {
           }
         }
 
+        screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
         layer-rule {
           match namespace="^noctalia-backdrop"
           place-within-backdrop true
@@ -273,21 +275,24 @@ in {
           Ctrl+Shift+Q repeat=false hotkey-overlay-title="Log Out (Confirm)" { quit; }
           Ctrl+Alt+Escape repeat=false hotkey-overlay-title="Process Manager" { spawn "kitty" "-e" "btop"; }
           Ctrl+Alt+D repeat=false hotkey-overlay-title="Toggle Dock" { spawn "noctalia" "msg" "dock-toggle"; }
-          // Click a monitor for the whole screen or drag to select a region.
-          Ctrl+Shift+3 repeat=false hotkey-overlay-title="Quick Save Screenshot" { spawn "Enquadre" "--capture" "--save"; }
-          Ctrl+Shift+4 repeat=false hotkey-overlay-title="Quick Save Selection" { spawn "Enquadre" "--capture" "--save"; }
-          Ctrl+Shift+5 repeat=false hotkey-overlay-title="Screenshot Toolbar" { spawn "Enquadre" "--capture"; }
-          Mod+Ctrl+Shift+3 repeat=false hotkey-overlay-title="Quick Copy Screenshot" {
-            spawn "Enquadre" "--capture" "--copy";
+          // Noctalia captures save as WebP (config.toml [shell.screenshot]);
+          // Niri's own screenshot actions can only write PNG.
+          Ctrl+Shift+3 repeat=false hotkey-overlay-title="Screenshot Screen" { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+          Ctrl+Shift+4 repeat=false hotkey-overlay-title="Screenshot Selection" { spawn "noctalia" "msg" "screenshot-region"; }
+          // Noctalia's region selector replaces the macOS screenshot toolbar.
+          Ctrl+Shift+5 repeat=false hotkey-overlay-title="Screenshot Chooser" { spawn "noctalia" "msg" "screenshot-region"; }
+          Mod+Ctrl+Shift+3 repeat=false hotkey-overlay-title="Copy Screenshot Screen" {
+            spawn "noctalia" "msg" "screenshot-fullscreen" "--no-save-to-file" "--copy-to-clipboard";
           }
           Mod+Ctrl+Shift+4 repeat=false hotkey-overlay-title="Copy Screenshot Selection" {
-            spawn "Enquadre" "--capture" "--copy";
+            spawn "noctalia" "msg" "screenshot-region" "--no-save-to-file" "--copy-to-clipboard";
           }
 
           // Existing terminal and Paneru-style bindings.
           Mod+Ctrl+Alt+Return hotkey-overlay-title="Kitty" { spawn "kitty"; }
-          Mod+Ctrl+Alt+R repeat=false hotkey-overlay-title="Screenshot Toolbar" { spawn "Enquadre" "--capture"; }
-          Mod+Ctrl+Alt+X repeat=false hotkey-overlay-title="Capture Window in Enquadre" { spawn "enquadre-window"; }
+          Mod+Ctrl+Alt+R hotkey-overlay-title="Screenshot" { spawn-sh "noctalia msg screenshot-region"; }
+          // Click a window to screenshot it (Escape cancels). See captures.nix.
+          Mod+Ctrl+Alt+X repeat=false hotkey-overlay-title="Screenshot Window" { spawn "capture-window"; }
           // First press picks a region with slurp and starts recording; second press stops.
           Mod+Ctrl+Alt+V repeat=false hotkey-overlay-title="Toggle Region Recording" {
             spawn "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "toggle" "region";
