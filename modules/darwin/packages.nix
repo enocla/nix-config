@@ -1,5 +1,8 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  inherit (import ../../pkgs {inherit pkgs;}) enquadre;
+in {
   environment.systemPackages = with pkgs; [
+    enquadre
     google-chrome
     iina
     maple-mono.NF

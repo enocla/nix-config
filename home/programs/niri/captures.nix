@@ -1,15 +1,19 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
   ...
 }: let
+  inherit (import ../../../pkgs {inherit pkgs;}) enquadre;
   screenshotDir = "Pictures/Screenshots";
   videoDir = "Videos";
+  enquadreSettings = pkgs.writeText "enquadre-settings.txt" ''
+    folder ~/${screenshotDir}
+    ask-save off
+  '';
 
-  # Noctalia's own "Screenshot saved" / "Recording saved" toasts carry no
-  # action (internal notifications cannot), and config.toml filters them out.
-  # This watcher replaces them with toasts that reveal the file when clicked.
+  # Reveal screenshots and recordings in Luciole when their notifications are clicked.
   captureNotify = pkgs.writeShellApplication {
     name = "capture-notify";
     runtimeInputs = [pkgs.inotify-tools pkgs.libnotify pkgs.glib pkgs.coreutils];
@@ -54,7 +58,8 @@
       inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$screenshots" "$videos" |
         while IFS= read -r file; do
           case "$file" in
-            "$screenshots"/*.webp) notify "Screenshot saved" "$file" "$file" & ;;
+            "$screenshots"/*.png|"$screenshots"/*.jpg|"$screenshots"/*.webp)
+              notify "Screenshot saved" "$file" "$file" & ;;
             "$videos"/recording_*.webm) notify "Recording saved" "$file" video-x-generic & ;;
           esac
         done
@@ -65,13 +70,11 @@
     src = inputs.noctalia-plugins;
   };
 
-  # Click a window to capture it at native resolution. Noctalia's
-  # screenshot-window needs ext-foreign-toplevel-image-capture-source-manager-v1,
-  # which niri lacks, so niri captures the picked window (also copying it to
-  # the clipboard) and cwebp converts it to match Noctalia's WebP screenshots.
+  # Enquadre's Wayland overlay captures outputs and regions. Ask Niri for the
+  # selected window's pixels and open them in the same editor.
   captureWindow = pkgs.writeShellApplication {
-    name = "capture-window";
-    runtimeInputs = [pkgs.niri pkgs.jq pkgs.libwebp pkgs.coreutils];
+    name = "enquadre-window";
+    runtimeInputs = [enquadre pkgs.niri pkgs.jq pkgs.coreutils pkgs.diffutils];
     text = ''
       id="$(niri msg --json pick-window | jq -r '.id // empty')"
       # Escape or a click outside any window cancels.
@@ -79,31 +82,45 @@
 
       tmp="$(mktemp -d)"
       trap 'rm -rf "$tmp"' EXIT
-      png="$tmp/window.png"
+      png="$tmp/Window.png"
       niri msg action screenshot-window --id "$id" --path "$png"
 
-      # niri saves in the background; wait until the file stops growing.
-      last=-1
-      for _ in $(seq 50); do
-        sleep 0.1
-        size="$(stat -c %s "$png" 2>/dev/null || echo 0)"
-        if [ "$size" -gt 0 ] && [ "$size" = "$last" ]; then
-          break
+      # Niri writes asynchronously. Wait for the final PNG IEND chunk.
+      for _ in $(seq 100); do
+        if [ -f "$png" ] && tail -c 12 "$png" | cmp -s - <(printf '\000\000\000\000IEND\256\102\140\202'); then
+          Enquadre -- "$png"
+          exit
         fi
-        last="$size"
+        sleep 0.1
       done
-      [ -s "$png" ] || exit 1
-
-      dir="$HOME/${screenshotDir}"
-      mkdir -p "$dir"
-      cwebp -quiet -q 90 "$png" -o "$dir/Screenshot from $(date '+%Y-%m-%d %H-%M-%S')-window.webp"
+      echo "enquadre-window: Niri did not finish writing the screenshot" >&2
+      exit 1
     '';
   };
 in {
   # Region picker for the screen_recorder plugin.
-  home.packages = [pkgs.slurp captureWindow];
+  home.packages = [pkgs.slurp enquadre captureWindow];
+
+  # Enquadre rewrites settings.txt when saving, so seed a writable file once.
+  home.activation.enquadreSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    settings=${lib.escapeShellArg "${config.xdg.configHome}/Enquadre/settings.txt"}
+    if [[ ! -e "$settings" && ! -L "$settings" ]]; then
+      run mkdir -p "$(dirname "$settings")"
+      run install -m 600 ${enquadreSettings} "$settings"
+    fi
+  '';
 
   xdg.dataFile."noctalia/plugins/screen_recorder".source = screenRecorder;
+
+  systemd.user.services.enquadre = {
+    Unit = {
+      Description = "Enquadre screenshot tray";
+      PartOf = ["graphical-session.target"];
+      After = ["graphical-session.target"];
+    };
+    Service.ExecStart = lib.getExe enquadre;
+    Install.WantedBy = ["graphical-session.target"];
+  };
 
   systemd.user.services.capture-notify = {
     Unit = {
